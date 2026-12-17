@@ -1,6 +1,6 @@
 # Chest Dump
 
-A client-side Fabric mod for **Minecraft 26.3**. Open a chest, press **Dump**, and every stack in
+A client-side Fabric mod for **Minecraft 26.3 and 26.4**. Open a chest, press **Dump**, and every stack in
 the chest is thrown onto the ground in front of you.
 
 The dump uses ordinary container click packets, so it works on servers as well as in singleplayer.
@@ -27,8 +27,9 @@ The button only touches the chest's own slots, never the player inventory.
 ./gradlew build
 ```
 
-The mod jar lands in `build/libs/chestdump-1.0.0.jar`. Put it in your `mods` folder together with
-Fabric Loader 0.20.1+ and Fabric API.
+The mod jar lands in `build/libs/chestdump-1.0.0.jar`. The same jar works on Minecraft 26.3 and
+26.4; put it in your `mods` folder together with Fabric Loader 0.20.1+ and the Fabric API build
+for your game version.
 
 ## Notes
 
