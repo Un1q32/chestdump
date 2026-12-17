@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "chestdump",
+	"version": "${version}",
+	"name": "Chest Dump",
+	"description": "Automatically empties a double chest you look at, throwing all of its items on the ground.",
+	"authors": ["uniq"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.uniq.chestdump.ChestDumpClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
