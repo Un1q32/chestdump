@@ -3,7 +3,7 @@
 	"id": "chestdump",
 	"version": "${version}",
 	"name": "Chest Dump",
-	"description": "Automatically empties a double chest you look at, throwing all of its items on the ground.",
+	"description": "Adds a Dump button to chest screens that throws everything in the chest onto the ground.",
 	"authors": ["uniq"],
 	"license": "MIT",
 	"environment": "client",
