@@ -1,7 +1,8 @@
 # Chest Dump
 
-A client-side Fabric mod for **Minecraft 26.3 and 26.4**. Open a chest, press **Dump**, and every stack in
-the chest is thrown onto the ground in front of you.
+A client-side Fabric mod for **Minecraft 26.3 and 26.4**. Open a chest, press **Dump**, and the
+player turns toward the nearest fire or lava block and every stack in the chest is thrown that way
+in a single tick.
 
 The dump uses ordinary container click packets, so it works on servers as well as in singleplayer.
 
@@ -9,7 +10,9 @@ The dump uses ordinary container click packets, so it works on servers as well a
 
 1. Open a chest (single or double).
 2. Click the **Dump** button in the top-right corner of the chest screen.
-3. Every stack in the chest is thrown out in front of you. The screen stays open.
+3. The player turns to face the nearest fire or lava block within range, and every stack in the
+   chest is thrown out at once in that direction. The screen stays open.
+4. If there is no fire or lava within range, the items are thrown in the direction you are looking.
 
 The button only touches the chest's own slots, never the player inventory.
 
@@ -19,7 +22,7 @@ The button only touches the chest's own slots, never the player inventory.
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `dropsPerTick` | `3` | Stacks thrown per client tick. Raise it to empty faster; 54 slots take ~0.9 s at the default. |
+| `burnSearchRadius` | `32` | How far, in blocks, to look for a fire or lava block to aim the dump at (1-64). |
 
 ## Build
 

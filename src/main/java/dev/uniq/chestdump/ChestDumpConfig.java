@@ -15,8 +15,8 @@ public final class ChestDumpConfig {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static final Path PATH = FabricLoader.getInstance().getConfigDir().resolve("chestdump.json");
 
-	/** How many stacks are thrown per client tick. 54 slots take ~0.9 s at the default. */
-	public int dropsPerTick = 3;
+	/** How far, in blocks, to look for a fire or lava block to aim the dump at. */
+	public int burnSearchRadius = 32;
 
 	public static ChestDumpConfig load() {
 		ChestDumpConfig config = new ChestDumpConfig();
@@ -47,6 +47,6 @@ public final class ChestDumpConfig {
 	}
 
 	private void clamp() {
-		dropsPerTick = Math.max(1, Math.min(dropsPerTick, 54));
+		burnSearchRadius = Math.max(1, Math.min(burnSearchRadius, 64));
 	}
 }

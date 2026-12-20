@@ -3,7 +3,7 @@
 	"id": "chestdump",
 	"version": "${version}",
 	"name": "Chest Dump",
-	"description": "Adds a Dump button to chest screens that throws everything in the chest onto the ground.",
+	"description": "Adds a Dump button to chest screens that throws everything in the chest toward the nearest fire or lava.",
 	"authors": ["uniq"],
 	"license": "MIT",
 	"environment": "client",
