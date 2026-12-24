@@ -1,19 +1,29 @@
 {
-	"schemaVersion": 1,
-	"id": "chestdump",
-	"version": "${version}",
-	"name": "Chest Dump",
-	"description": "Adds a Dump button to chest screens that throws everything in the chest toward the nearest fire or lava.",
-	"authors": ["uniq"],
-	"license": "MIT",
-	"environment": "client",
-	"entrypoints": {
-		"client": ["dev.uniq.chestdump.ChestDumpClient"]
-	},
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": ">=26.3 <26.5",
-		"java": ">=25",
-		"fabric-api": "*"
-	}
+  "schemaVersion": 1,
+  "id": "chestutils",
+  "name": "ChestUtils",
+  "version": "${version}",
+  "description": "Chest Stealer, Chest Dropper, Container Preview and Bed Logger.",
+  "authors": [
+    "dg4l"
+  ],
+  "license": "GPL-3.0",
+  "environment": "client",
+  "entrypoints": {
+    "meteor": [
+      "dg4l.chestutils.ChestUtils"
+    ]
+  },
+  "mixins": [
+    "chestutils.mixins.json"
+  ],
+  "custom": {
+    "meteor-client:color": "255,170,60"
+  },
+  "depends": {
+    "java": ">=25",
+    "minecraft": ">=26.3 <26.5",
+    "fabricloader": ">=0.19.5",
+    "meteor-client": "*"
+  }
 }

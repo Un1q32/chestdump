@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dg4l.chestutils.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "ChunkWaypointAccessor",
+    "ClientPacketListenerMixin",
+    "Vec3iWaypointAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+

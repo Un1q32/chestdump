@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: chest-dump-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
+  group: chestutils-${{ github.workflow }}-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -51,6 +51,6 @@ jobs:
           else
             gh release create "$TAG" build/libs/*.jar \
               --target "$GITHUB_SHA" \
-              --title "Chest Dump build ${SHORT_SHA}" \
+              --title "ChestUtils build ${SHORT_SHA}" \
               --notes "Automated build of ${GITHUB_SHA} on ${GITHUB_REF_NAME}."
           fi

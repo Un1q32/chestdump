@@ -1,28 +1,35 @@
-# Chest Dump
+# ChestUtils
 
-A client-side Fabric mod for **Minecraft 26.3 and 26.4**. Open a chest, press **Dump**, and the
-player turns toward the nearest fire or lava block and every stack in the chest is thrown that way
-in a single tick.
+A client-side [Meteor Client](https://meteorclient.com) addon for **Minecraft 26.3 and 26.4.1**.
+One jar works with both versions: use the Meteor Client build that matches your game version.
 
-The dump uses ordinary container click packets, so it works on servers as well as in singleplayer.
+## Modules
 
-## Usage
+All modules are in the **ChestUtils** category in Meteor's GUI.
 
-1. Open a chest (single or double).
-2. Click the **Dump** button in the top-right corner of the chest screen.
-3. The player turns to face the nearest fire or lava block within range, and every stack in the
-   chest is thrown out at once in that direction. The screen stays open.
-4. If there is no fire or lava within range, the items are thrown in the direction you are looking.
+- **Bed Logger** (`bed-logger`) — logs where players respawn after dying, using nearby players and
+  the locator bar. Optionally announces respawns in chat and drops waypoints at their beds.
+- **Chest Dropper** (`chest-dropper`) — silently opens every container in reach and throws its
+  items on the ground, without opening the screens. Supports an item filter, a filter mode and
+  aiming the drops at a nearby fire. Can also drop items backwards.
+- **Chest Stealer** (`chest-stealer`) — silently takes the items you need from every container in
+  reach, without opening the screens. Optionally limits how many of each item you carry.
+- **Container Preview** (`container-preview`) — shows what is inside the container you are looking
+  at without opening its screen. Also hides the lid animation and sound of silent containers
+  (Chest Stealer, Chest Dropper and previews) on your side.
 
-The button only touches the chest's own slots, never the player inventory.
+## Requirements
 
-## Config
+- Minecraft 26.3 with **Meteor Client 26.3**, or Minecraft 26.4.1 with **Meteor Client 26.4.1**.
+- Fabric Loader 0.20.1+ (0.19.5+ is enough on 26.3).
+- Java 25+.
 
-`config/chestdump.json` is created on first launch:
+Meteor Client brings its own libraries; this addon only needs Meteor itself in `mods`.
 
-| Key | Default | Meaning |
-| --- | --- | --- |
-| `burnSearchRadius` | `32` | How far, in blocks, to look for a fire or lava block to aim the dump at (1-64). |
+## Install
+
+Put the addon jar and your matching Meteor Client jar in the `mods` folder. The addon declares
+`meteor-client: "*"`, so the same `chestutils-1.0.0.jar` loads with either Meteor version.
 
 ## Build
 
@@ -30,13 +37,31 @@ The button only touches the chest's own slots, never the player inventory.
 ./gradlew build
 ```
 
-The mod jar lands in `build/libs/chestdump-1.0.0.jar`. The same jar works on Minecraft 26.3 and
-26.4; put it in your `mods` folder together with Fabric Loader 0.20.1+ and the Fabric API build
-for your game version.
+The jar lands in `build/libs/chestutils-1.0.0.jar`. The build is standalone (no Meteor checkout
+needed): it pulls the official Meteor snapshot and Orbit from `maven.meteordev.org` and compiles
+against the access widener shipped in `access-wideners/`.
 
-## Notes
+By default it compiles against Minecraft 26.3 and Meteor 26.3-SNAPSHOT. To compile against 26.4.1
+instead, set in `gradle.properties`:
 
-- This is a client-side automation mod. Some servers treat automated container interaction as
-  cheating, so use it where it is allowed.
-- Items are dropped server-side through normal container interactions, so the chest really is
-  emptied for everyone.
+```
+minecraft_version=26.4.1
+meteor_version=26.4.1-SNAPSHOT
+```
+
+The build picks `access-wideners/meteor-client-26.4.1.classtweaker` automatically. The release
+workflow builds with the defaults; its jar is the single jar verified on both 26.3 and 26.4.1.
+
+## Development notes
+
+- It must work on official Meteor. Don't call methods or settings that only exist in a fork:
+  a missing one only crashes once that code runs. Optional settings are looked up by name
+  (see `ChestDropper.isProtected`).
+- New modules are registered in `ChestUtils.onInitialize`; new mixins go in
+  `chestutils.mixins.json`.
+- The addon relies on Meteor's access widener at runtime; `access-wideners/` is only used at
+  compile time.
+
+## License
+
+GPL-3.0. See `LICENSE`.
