@@ -34,20 +34,27 @@ public class ChestDropper extends ContainerModule {
         .build()
     );
 
+    private final Setting<Boolean> requireTarget = sgGeneral.add(new BoolSetting.Builder()
+        .name("require-target")
+        .description("Only drops items when a fire, lava or cactus block is in range that they can be thrown into.")
+        .defaultValue(false)
+        .build()
+    );
+
     private final Setting<Boolean> dropIntoFire = sgGeneral.add(new BoolSetting.Builder()
         .name("drop-into-fire")
-        .description("Aims dropped items at the closest fire block, if there is one in range.")
+        .description("Aims dropped items at the closest fire, lava or cactus block, if one is in range. Cactus is preferred.")
         .defaultValue(true)
         .build()
     );
 
     private final Setting<Integer> fireRange = sgGeneral.add(new IntSetting.Builder()
         .name("fire-range")
-        .description("How far away to look for fire.")
+        .description("How far away to look for fire, lava or cactus blocks.")
         .defaultValue(4)
         .range(1, 6)
         .sliderRange(1, 6)
-        .visible(dropIntoFire::get)
+        .visible(() -> dropIntoFire.get() || requireTarget.get())
         .build()
     );
 
@@ -89,25 +96,47 @@ public class ChestDropper extends ContainerModule {
         return s != null && s.get() instanceof List<?> list && list.contains(item);
     }
 
-    private void aimDrop(Runnable drop) {
-        if (dropIntoFire.get() && fireAim.aim(fireRange.get())) Rotations.rotate(fireAim.yaw, fireAim.pitch, drop);
-        else if (dropBackwards.get()) Rotations.rotate(mc.player.getYRot() - 180, mc.player.getXRot(), drop);
-        else drop.run();
+    @Override
+    public void onActivate() {
+        super.onActivate();
+        fireAim.reset();
+    }
+
+    @Override
+    public void onDeactivate() {
+        super.onDeactivate();
+        fireAim.reset();
+    }
+
+    @Override
+    protected boolean canRun() {
+        return !requireTarget.get() || fireAim.aim(fireRange.get());
     }
 
     @Override
     protected void process(SilentContainers.Session session) {
         aimTicks = 0;
 
-        // Aim once for the whole container. Runs right away unless it has to rotate.
-        aimDrop(() -> {
+        boolean hasTarget = (requireTarget.get() || dropIntoFire.get()) && fireAim.aim(fireRange.get());
+        if (requireTarget.get() && !hasTarget) {
+            // The target disappeared between opening the container and now.
+            finish(session);
+            return;
+        }
+
+        // Runs right away unless it has to rotate.
+        Runnable drop = () -> {
             if (!session.isOpen()) return;
 
             for (int i = 0; i < session.items.size(); i++) {
                 if (shouldDrop(session.items.get(i))) session.click(i, 1, ContainerInput.THROW);
             }
             finish(session);
-        });
+        };
+
+        if (dropIntoFire.get() && hasTarget) Rotations.rotate(fireAim.yaw, fireAim.pitch, drop);
+        else if (dropBackwards.get()) Rotations.rotate(mc.player.getYRot() - 180, mc.player.getXRot(), drop);
+        else drop.run();
     }
 
     @Override

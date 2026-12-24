@@ -11,7 +11,9 @@ All modules are in the **ChestUtils** category in Meteor's GUI.
   the locator bar. Optionally announces respawns in chat and drops waypoints at their beds.
 - **Chest Dropper** (`chest-dropper`) — silently opens every container in reach and throws its
   items on the ground, without opening the screens. Supports an item filter, a filter mode and
-  aiming the drops at a nearby fire. Can also drop items backwards.
+  aiming the drops at a nearby fire, lava or cactus block (cactus is preferred and is only aimed
+  at its side). Optionally only works while such a target is in range. Can also drop items
+  backwards.
 - **Chest Stealer** (`chest-stealer`) — silently takes the items you need from every container in
   reach, without opening the screens. Optionally limits how many of each item you carry.
 - **Container Preview** (`container-preview`) — shows what is inside the container you are looking

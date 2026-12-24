@@ -121,8 +121,13 @@ public abstract class ContainerModule extends Module implements SilentContainers
         next();
     }
 
+    /** Whether the module may look for containers right now. */
+    protected boolean canRun() {
+        return true;
+    }
+
     private void next() {
-        if (!isActive() || session != null || !SilentContainers.canRequest()) return;
+        if (!isActive() || session != null || !SilentContainers.canRequest() || !canRun()) return;
 
         BlockPos pos = findContainer();
         if (pos == null) return;
