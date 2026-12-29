@@ -53,6 +53,8 @@ meteor_version=26.4.1-SNAPSHOT
 
 The build picks `access-wideners/meteor-client-26.4.1.classtweaker` automatically. The release
 workflow builds with the defaults; its jar is the single jar verified on both 26.3 and 26.4.1.
+Its `fabric.mod.json` uses the Fabric X-range `minecraft: "26.x"` so launchers like Lunar do not
+misread the lower bound of a compound range as the only supported version.
 
 ## Development notes
 

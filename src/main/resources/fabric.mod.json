@@ -22,7 +22,7 @@
   },
   "depends": {
     "java": ">=25",
-    "minecraft": ">=26.3 <26.5",
+    "minecraft": "26.x",
     "fabricloader": ">=0.19.5",
     "meteor-client": "*"
   }
